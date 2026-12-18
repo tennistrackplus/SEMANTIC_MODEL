@@ -92,6 +92,21 @@ view: bic_zcepgn {
     sql: ${TABLE}.NIVEL_12 ;;
   }
 
+  # Jerarquía "EPIGRAFE" (vacío: "-"):
+  #   1. NIVEL_1
+  #   2. NIVEL_2
+  #   3. NIVEL_3
+  #   4. NIVEL_4
+  #   5. NIVEL_5
+  #   6. NIVEL_6
+  #   7. NIVEL_7
+  #   8. NIVEL_8
+  #   9. NIVEL_9
+  #   10. NIVEL_10
+  #   11. NIVEL_11
+  #   12. NIVEL_12
+  #   13. BIC_ZCEPGN
+
 }
 
 view: bic_zcindica {
@@ -112,17 +127,6 @@ view: bic_zcoper {
     primary_key: yes
     # tipo de origen: STRING
     sql: ${TABLE}.BIC_ZCOPER ;;
-  }
-
-}
-
-view: fiscvarnt {
-  sql_table_name: `cfco-ufip-draco-poc.DRACO_POC.DRACO_FISCVARNT` ;;
-
-  dimension: fiscvarnt {
-    primary_key: yes
-    # tipo de origen: STRING
-    sql: ${TABLE}.FISCVARNT ;;
   }
 
 }
@@ -177,7 +181,7 @@ view: bic_zcww110 {
     sql: ${TABLE}.NIVEL_6 ;;
   }
 
-  # Jerarquía "JE_SEG":
+  # Jerarquía "JE_SEG" (vacío: "-"):
   #   1. NIVEL_1
   #   2. NIVEL_2
   #   3. NIVEL_3
@@ -195,6 +199,17 @@ view: escenario {
     primary_key: yes
     # tipo de origen: STRING
     sql: ${TABLE}.ESCENARIO ;;
+  }
+
+}
+
+view: fiscvarnt {
+  sql_table_name: `cfco-ufip-draco-poc.DRACO_POC.DRACO_FISCVARNT` ;;
+
+  dimension: fiscvarnt {
+    primary_key: yes
+    # tipo de origen: STRING
+    sql: ${TABLE}.FISCVARNT ;;
   }
 
 }
@@ -280,7 +295,7 @@ view: sociedad {
     sql: ${TABLE}.NIVEL_10 ;;
   }
 
-  # Jerarquía "SOCIEDAD":
+  # Jerarquía "SOCIEDAD" (vacío: "-"):
   #   1. NIVEL_1
   #   2. NIVEL_2
   #   3. NIVEL_3
@@ -344,11 +359,6 @@ explore: ajustes_ingresos {
     relationship: many_to_one
   }
 
-  join: fiscvarnt {
-    sql_on: ${ajustes_ingresos_fact.FISCVARNT} = ${fiscvarnt.FISCVARNT} ;;
-    relationship: many_to_one
-  }
-
   join: bic_zcproyec {
     sql_on: ${ajustes_ingresos_fact.BIC_ZCPROYEC} = ${bic_zcproyec.BIC_ZCPROYEC} ;;
     relationship: many_to_one
@@ -361,6 +371,11 @@ explore: ajustes_ingresos {
 
   join: escenario {
     sql_on: ${ajustes_ingresos_fact.ESCENARIO} = ${escenario.ESCENARIO} ;;
+    relationship: many_to_one
+  }
+
+  join: fiscvarnt {
+    sql_on: ${ajustes_ingresos_fact.FISCVARNT} = ${fiscvarnt.FISCVARNT} ;;
     relationship: many_to_one
   }
 
